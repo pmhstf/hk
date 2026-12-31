@@ -89,39 +89,37 @@
 
   <!-- HEADER -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b shadow-sm">
-    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl text-white font-extrabold flex items-center justify-center" style="background: var(--hk-primary)">HK</div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-extrabold">House Keeping</h1>
-            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-blue-50 text-[#14569A] border border-blue-200">v2.6</span>
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl text-white font-extrabold flex items-center justify-center shrink-0" style="background: var(--hk-primary)">HK</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-extrabold whitespace-nowrap">House Keeping</h1>
+            <span class="text-[10px] sm:text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-blue-50 text-[#14569A] border border-blue-200 whitespace-nowrap">v2.6</span>
           </div>
-          <p id="headerMeta" class="text-xs font-semibold text-slate-700 mt-0.5">Memuat...</p>
+          <p id="headerMeta" class="text-[11px] sm:text-xs font-semibold text-slate-700 mt-0.5 truncate">Memuat...</p>
         </div>
       </div>
 
-      <nav class="flex items-center bg-slate-100 p-1 rounded-xl border gap-1 overflow-x-auto">
-        <button onclick="switchTab('room_list')" id="tabBtn-room_list" class="tab-btn is-active px-3 py-1.5 rounded-lg text-xs font-bold">Room List</button>
-        <button onclick="switchTab('amenities')" id="tabBtn-amenities" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold">Amenities</button>
-        <button onclick="switchTab('inventory')" id="tabBtn-inventory" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold">Inventory</button>
-        <button onclick="switchTab('rekap')" id="tabBtn-rekap" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold">Rekap</button>
-        <button onclick="switchTab('settings')" id="tabBtn-settings" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold">Pengaturan</button>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <button id="installPwaBtn" onclick="installPwaApp()" class="hidden px-3 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#14569A] text-xs font-extrabold">Install App</button>
-        <span id="userBadge" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-slate-100 border">Guest</span>
-        <button id="refreshBtn" onclick="loadActiveSourceData()" title="Load Data Source Aktif (13:00 - 06:00 WIB)" class="p-2 rounded-xl border bg-white hover:bg-slate-50">
+      <div class="flex items-center gap-1.5 shrink-0 order-2 sm:order-3">
+        <button id="installPwaBtn" onclick="installPwaApp()" class="hidden px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#14569A] text-[11px] sm:text-xs font-extrabold whitespace-nowrap">Install App</button>
+        <button id="refreshBtn" onclick="loadActiveSourceData()" title="Load Data Source Aktif (13:00 - 06:00 WIB)" class="p-1.5 sm:p-2 rounded-xl border bg-white hover:bg-slate-50 shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-15.5-6.36L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.36L21 16"/><path d="M16 16h5v5"/></svg>
         </button>
-        <button onclick="openChangePasswordModal()" id="changePassBtn" class="hidden px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold">Ganti Password</button>
-        <button onclick="handleAuthBtn()" id="authBtn" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Login</button>
+        <button onclick="handleAuthBtn()" id="authBtn" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900 text-white text-[11px] sm:text-xs font-bold whitespace-nowrap">Login</button>
       </div>
+
+      <nav class="w-full sm:w-auto order-3 sm:order-2 flex items-center bg-slate-100 p-1 rounded-xl border gap-1 overflow-x-auto">
+        <button onclick="switchTab('room_list')" id="tabBtn-room_list" class="tab-btn is-active flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">Room List</button>
+        <button onclick="switchTab('amenities')" id="tabBtn-amenities" class="tab-btn flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">Amenities</button>
+        <button onclick="switchTab('inventory')" id="tabBtn-inventory" class="tab-btn flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">Inventory</button>
+        <button onclick="switchTab('rekap')" id="tabBtn-rekap" class="tab-btn flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">Rekap</button>
+        <button onclick="switchTab('settings')" id="tabBtn-settings" class="tab-btn flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">Pengaturan</button>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-[1440px] w-full mx-auto px-4 py-4 space-y-4 flex-1">
+  <main class="max-w-[1440px] w-full mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3 sm:space-y-4 flex-1">
     <!-- 1. ROOM LIST -->
     <section id="tab-room_list" class="space-y-3">
       <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
@@ -136,19 +134,18 @@
           <button onclick="setRoomFilter('EA')" data-rf="EA" class="pill-btn px-3.5 py-1.5 rounded-xl border border-yellow-300 bg-yellow-50 text-yellow-800 text-xs font-bold">E.A</button>
           <button onclick="setRoomFilter('OO')" data-rf="OO" class="pill-btn px-3.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 text-xs font-bold">O.O</button>
           <button onclick="setRoomFilter('EB')" data-rf="EB" class="pill-btn px-3.5 py-1.5 rounded-xl border border-violet-200 bg-violet-50 text-violet-800 text-xs font-bold">E.B</button>
-          <span id="roomWindowBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200">Jam Ready: 15:00-03:00 • Reset 06:10</span>
         </div>
         <div class="flex items-center bg-slate-100 p-1 rounded-xl border gap-1">
-          <button onclick="setRoomView('compact')" id="btnViewCompact" class="px-3 py-1 rounded-lg text-xs font-bold bg-white shadow">Compact View</button>
-          <button onclick="setRoomView('card')" id="btnViewCard" class="px-3 py-1 rounded-lg text-xs font-bold">Card View</button>
+          <button onclick="setRoomView('compact')" id="btnViewCompact" class="px-3 py-1 rounded-lg text-xs font-bold bg-white shadow whitespace-nowrap">Compact View</button>
+          <button onclick="setRoomView('card')" id="btnViewCard" class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap">Card View</button>
         </div>
       </div>
 
       <div id="roomCompactWrap" class="grid grid-cols-1 xl:grid-cols-2 gap-4">
         <div class="bg-white rounded-2xl border overflow-x-auto shadow-sm">
-          <div class="px-4 py-2.5 room-banner border-b text-xs font-extrabold flex items-center justify-between">
+          <div class="px-4 py-2.5 room-banner border-b text-xs font-extrabold flex items-center justify-between gap-2">
             <span>Tabel</span>
-            <span class="text-[11px] font-semibold opacity-90">101-230</span>
+            <span class="text-[11px] font-semibold opacity-95 whitespace-nowrap">Update Room Status (15:00-03:00)</span>
           </div>
           <table class="w-full text-xs">
             <thead class="room-thead border-b sticky top-0">
@@ -164,9 +161,9 @@
           </table>
         </div>
         <div class="bg-white rounded-2xl border overflow-x-auto shadow-sm">
-          <div class="px-4 py-2.5 room-banner border-b text-xs font-extrabold flex items-center justify-between">
+          <div class="px-4 py-2.5 room-banner border-b text-xs font-extrabold flex items-center justify-between gap-2">
             <span>Tabel</span>
-            <span class="text-[11px] font-semibold opacity-90">231-259</span>
+            <span class="text-[11px] font-semibold opacity-95 whitespace-nowrap">Update Room Status (15:00-03:00)</span>
           </div>
           <table class="w-full text-xs">
             <thead class="room-thead border-b sticky top-0">
@@ -188,17 +185,17 @@
 
     <!-- 2. AMENITIES -->
     <section id="tab-amenities" class="hidden space-y-3">
-      <div class="bg-white rounded-2xl p-4 border space-y-3 shadow-sm">
+      <div class="bg-white rounded-2xl p-3 sm:p-4 border space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-extrabold">Pantry Stock Amenities</h2>
           </div>
-          <div class="flex gap-2">
-            <button onclick="openCheckStockModal()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">Check Stock Amenities</button>
-            <button onclick="openUpdateStockModal()" class="px-3.5 py-2 rounded-xl text-white text-xs font-bold" style="background: var(--hk-primary)">Update Stock Amenities</button>
+          <div class="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
+            <button onclick="openCheckStockModal()" class="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold whitespace-nowrap">Check Stock</button>
+            <button onclick="openUpdateStockModal()" class="px-3 py-2 rounded-xl text-white text-xs font-bold whitespace-nowrap" style="background: var(--hk-primary)">Update Stock</button>
           </div>
         </div>
-        <div id="pantryButtons" class="flex flex-wrap gap-1.5"></div>
+        <div id="pantryButtons" class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5"></div>
         <div class="overflow-x-auto border rounded-xl">
           <table class="w-full text-xs">
             <thead class="room-thead border-b">
@@ -243,29 +240,27 @@
 
     <!-- 4. REKAP -->
     <section id="tab-rekap" class="hidden space-y-3">
-      <div class="bg-white rounded-2xl p-4 border flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="flex flex-wrap items-start gap-3">
-          <div class="min-w-[125px]">
-            <label for="rkMode" class="block text-[11px] font-bold text-slate-700 mb-1">Periode</label>
-            <select id="rkMode" class="w-full px-3 py-2 text-xs rounded-xl border bg-white font-semibold">
-              <option value="harian">Harian</option><option value="mingguan">Mingguan</option><option value="bulanan">Bulanan</option>
-            </select>
-          </div>
-          <div class="min-w-[155px]">
-            <label for="rkStart" class="block text-[11px] font-bold text-slate-700 mb-1">Dari</label>
+      <div class="bg-white rounded-2xl p-3 sm:p-4 border flex flex-wrap items-end justify-between gap-3 shadow-sm">
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-end gap-3 w-full sm:w-auto">
+          <div class="min-w-[165px]">
+            <label for="rkStart" class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-700 mb-1">
+              <span>Dari</span>
+              <span id="rkStartLabel" class="font-semibold text-[#14569A]"></span>
+            </label>
             <input type="date" id="rkStart" class="w-full px-3 py-2 text-xs rounded-xl border bg-white font-semibold" />
-            <div id="rkStartLabel" class="text-[10px] font-semibold text-slate-500 mt-1"></div>
           </div>
-          <div class="min-w-[155px]">
-            <label for="rkEnd" class="block text-[11px] font-bold text-slate-700 mb-1">Sampai</label>
+          <div class="min-w-[165px]">
+            <label for="rkEnd" class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-700 mb-1">
+              <span>Sampai</span>
+              <span id="rkEndLabel" class="font-semibold text-[#14569A]"></span>
+            </label>
             <input type="date" id="rkEnd" class="w-full px-3 py-2 text-xs rounded-xl border bg-white font-semibold" />
-            <div id="rkEndLabel" class="text-[10px] font-semibold text-slate-500 mt-1"></div>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-center">
-          <button onclick="loadRekap()" class="px-4 py-2 rounded-xl text-white text-xs font-bold shadow-sm" style="background: var(--hk-primary)">Terapkan</button>
-          <button onclick="exportRekapCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Export Excel (CSV)</button>
-          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm">Export PDF</button>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button onclick="loadRekap()" class="px-4 py-2 rounded-xl text-white text-xs font-bold shadow-sm whitespace-nowrap" style="background: var(--hk-primary)">Terapkan</button>
+          <button onclick="exportRekapCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm whitespace-nowrap">Export Excel (CSV)</button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm whitespace-nowrap">Export PDF</button>
         </div>
       </div>
 
@@ -276,8 +271,8 @@
           <span>Hanya tampilkan item &gt; 0</span>
         </label>
         <div class="flex items-center bg-slate-100 p-1 rounded-xl border gap-1">
-          <button onclick="setRekapView('table')" id="rkBtnTable" class="px-3 py-1 rounded-lg text-xs font-bold bg-white shadow">Tabel Wide</button>
-          <button onclick="setRekapView('summary')" id="rkBtnSummary" class="px-3 py-1 rounded-lg text-xs font-bold">Ringkasan Per Item</button>
+          <button onclick="setRekapView('table')" id="rkBtnTable" class="px-3 py-1 rounded-lg text-xs font-bold bg-white shadow whitespace-nowrap">Tabel Wide</button>
+          <button onclick="setRekapView('summary')" id="rkBtnSummary" class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap">Ringkasan Per Item</button>
         </div>
       </div>
 
@@ -347,6 +342,14 @@
           <button onclick="setTheme('emerald')" data-theme="emerald" class="cfg-btn px-3 py-1.5 rounded-xl border text-xs font-bold bg-white">Emerald</button>
           <button onclick="setTheme('espresso')" data-theme="espresso" class="cfg-btn px-3 py-1.5 rounded-xl border text-xs font-bold bg-white">Espresso</button>
         </div>
+      </div>
+
+      <div id="changePasswordCard" class="hidden bg-white rounded-2xl p-4 border flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div>
+          <h3 class="text-sm font-extrabold">Ganti Password</h3>
+          <p class="text-[11px] text-slate-500">Ubah password akun Anda secara mandiri (tersimpan dalam bentuk hash).</p>
+        </div>
+        <button onclick="openChangePasswordModal()" id="changePassBtn" class="px-4 py-2 rounded-xl text-white text-xs font-bold whitespace-nowrap" style="background: var(--hk-primary)">Ganti Password</button>
       </div>
 
       <div id="deploymentIdCard" class="hidden bg-white rounded-2xl p-4 border space-y-3 shadow-sm">
@@ -504,6 +507,7 @@
     const SNAPSHOT_KEY = 'hk_snapshot_v2510';
 
     const EXTRA_CATALOG_ITEMS = [
+      { key: 'settings.password', label: 'Pengaturan (Ganti Password)', tab: 'Pengaturan', level: 'READ-WRITE' },
       { key: 'settings.deployment', label: 'Pengaturan (Deployment ID Github)', tab: 'Pengaturan', level: 'READ-WRITE' }
     ];
 
@@ -620,11 +624,6 @@
       return `${day} ${mon} ${m[1]}`;
     }
 
-    function formatTodayBanner_(dateKey) {
-      const formatted = formatDateShort_(dateKey);
-      return formatted ? `Tanggal hari ini, ${formatted}` : 'Tanggal hari ini, 30 Dec 2026';
-    }
-
     function syncRekapDateLabels_() {
       const s = document.getElementById('rkStart');
       const e = document.getElementById('rkEnd');
@@ -648,7 +647,7 @@
       }
     }
 
-    function formatHeaderMeta_(serverTime, sourceLabel) {
+    function formatHeaderMeta_(serverTime, displayName) {
       const m = String(serverTime || '').match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}:\d{2})/);
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       let dtText = serverTime || '';
@@ -659,7 +658,8 @@
         const hm = m[4];
         dtText = `${day} ${mon} ${yr} ${hm}`;
       }
-      return `${dtText} • <span class="text-[#14569A] font-bold">Source: ${sourceLabel}</span> • <span class="text-emerald-700 font-extrabold">${APP_VERSION}</span>`;
+      const userText = displayName ? ` • <span class="text-[#14569A] font-bold">${displayName}</span>` : '';
+      return `${dtText}${userText}`;
     }
 
     function toast(msg, type = 'info') {
@@ -812,8 +812,6 @@
         gs('hkLogout', [t], () => {
           STATE.token = ''; STATE.user = null; STATE.loadedTabs = {};
           try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(SNAPSHOT_KEY); } catch (_) {}
-          document.getElementById('userBadge').textContent = 'Guest';
-          document.getElementById('changePassBtn').classList.add('hidden');
           document.getElementById('authBtn').textContent = 'Login';
           applySettingsPermissions_(null);
           showLogin(true, '');
@@ -908,13 +906,10 @@
         syncConfigSelectedUi();
         syncDeploymentUi_();
 
-        const srcLabel = cfg['label_' + STATE.activeSource] || STATE.activeSource;
         if (!res.authenticated) {
           if (res.sessionExpired) { STATE.token = ''; try { localStorage.removeItem(TOKEN_KEY); } catch (_) {} }
-          document.getElementById('userBadge').textContent = 'Guest';
-          document.getElementById('changePassBtn').classList.add('hidden');
           document.getElementById('authBtn').textContent = 'Login';
-          document.getElementById('headerMeta').innerHTML = formatHeaderMeta_(res.serverTime, 'Silakan Login');
+          document.getElementById('headerMeta').innerHTML = formatHeaderMeta_(res.serverTime, 'Guest');
           applySettingsPermissions_(null);
           showLogin(true, res.sessionExpired ? 'Sesi berakhir, silakan login ulang.' : '');
           return;
@@ -922,10 +917,7 @@
 
         showLogin(false, '');
         document.getElementById('authBtn').textContent = 'Logout';
-        document.getElementById('changePassBtn').classList.remove('hidden');
-        document.getElementById('userBadge').textContent = `${res.user.displayName} (${res.user.role})`;
-        document.getElementById('headerMeta').innerHTML = formatHeaderMeta_(res.serverTime, srcLabel);
-        document.getElementById('roomWindowBadge').textContent = res.isRoomOpWindow ? 'Jam Operasional Ready Aktif (15:00-03:00)' : 'Di Luar Jam Ready (Reset 06:10 WIB)';
+        document.getElementById('headerMeta').innerHTML = formatHeaderMeta_(res.serverTime, res.user.displayName || res.user.username);
         applySettingsPermissions_(res.user);
 
         renderRooms(STATE.data.rooms || []);
@@ -1152,7 +1144,7 @@
 
     function renderPantryButtons() {
       document.getElementById('pantryButtons').innerHTML = PANTRIES.map(p => `
-        <button onclick="selectPantry('${p}')" class="cfg-btn px-3 py-1.5 rounded-xl border text-xs font-bold ${STATE.activePantry===p?'is-selected':'bg-white'}">Pantry ${p}</button>
+        <button onclick="selectPantry('${p}')" class="cfg-btn px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl border text-[11px] sm:text-xs font-bold whitespace-nowrap text-center ${STATE.activePantry===p?'is-selected':'bg-white'}">${p}</button>
       `).join('');
     }
     function selectPantry(p) {
@@ -1459,7 +1451,7 @@
     function loadRekap() {
       syncRekapDateLabels_();
       setSpinning(true);
-      gs('getRekapData', [STATE.token, document.getElementById('rkStart').value, document.getElementById('rkEnd').value, document.getElementById('rkMode').value], res => {
+      gs('getRekapData', [STATE.token, document.getElementById('rkStart').value, document.getElementById('rkEnd').value, 'harian'], res => {
         setSpinning(false);
         if (!res || !res.success) return toast((res && res.message) || 'Gagal memuat rekap', 'error');
         STATE.rekapCache = {
@@ -1734,13 +1726,18 @@
       const u = user || {};
       const role = String(u.role || '').toUpperCase();
       const acc = new Set(Array.isArray(u.accessList) ? u.accessList : []);
+      const isAuthenticated = Boolean(user && (user.username || user.displayName));
       const isAdmin = role === 'ADMIN';
       const hasWildcard = acc.has('*');
 
       const canManageUsers = isAdmin || hasWildcard || acc.has('settings.users') || acc.has('settings.write');
       const canViewSource = isAdmin || hasWildcard || acc.has('settings.write') || acc.has('settings.source');
       const canEditSource = isAdmin || hasWildcard || acc.has('settings.write');
+      const canChangePass = isAuthenticated && (isAdmin || hasWildcard || acc.has('settings.password'));
       const canEditDeployment = !isAppsScriptEnv_() && (isAdmin || hasWildcard || acc.has('settings.deployment'));
+
+      const passCard = document.getElementById('changePasswordCard');
+      if (passCard) passCard.classList.toggle('hidden', !canChangePass);
 
       const depCard = document.getElementById('deploymentIdCard');
       if (depCard) {
